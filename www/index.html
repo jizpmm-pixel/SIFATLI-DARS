@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sifatli Dars — Dars Kuzatuvi Pro</title>
+<meta name="description" content="Dars kuzatuvi, o'qituvchilar faoliyatini baholash va natijalarni saqlash uchun ilova">
+<meta property="og:title" content="Sifatli Dars — Dars Kuzatuvi Pro">
+<meta property="og:description" content="Dars kuzatuvi, o'qituvchilar faoliyatini baholash va natijalarni saqlash uchun ilova">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14b8a6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sifatli Dars">
+<style>
+:root {
+  --bg: #1a2332; --surface: #243044; --ink: #ffffff; --muted: #cbd5e1; --line: #4a5d73;
+  --accent: #2dd4bf; --accent-light: #0f766e; --accent-ink: #042f2e;
+  --input-bg: #162030; --input-ink: #f8fafc;
+  --good: #4ade80; --warn: #facc15; --bad: #f87171;
+  --radius: 14px; --shadow: 0 4px 20px rgba(0,0,0,.3);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  --bg: #f1f5f9; --surface: #ffffff; --ink: #1e293b; --muted: #64748b; --line: #cbd5e1;
+  --accent: #0d9488; --accent-light: #ccfbf1; --accent-ink: #ffffff;
+  --input-bg: #ffffff; --input-ink: #1e293b;
+  --shadow: 0 4px 16px rgba(15,23,42,.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font: 15px/1.55 var(--font); background: var(--bg); color: var(--ink); padding-bottom: 96px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+header {
+  position: sticky; top: 0; z-index: 30; background: var(--accent); color: var(--accent-ink);
+  padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+header h1 { font-size: 18px; font-weight: 800; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer-chip {
+  background: rgba(0,0,0,.18); color: inherit; padding: 6px 12px; border-radius: 999px;
+  font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; flex-shrink: 0;
+}
+.theme-btn {
+  background: rgba(0,0,0,.15); border: none; color: inherit;
+  width: 38px; height: 38px; border-radius: 12px; font-size: 18px; cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.install-chip {
+  background: rgba(0,0,0,.22); border: none; color: inherit;
+  padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
+}
+.offline-bar {
+  background: #f59e0b; color: #1e293b; text-align: center; padding: 6px 12px;
+  font-size: 12px; font-weight: 700;
+}
+.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+  border-top: 1px solid var(--line); display: flex; z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom, 6px);
+}
+.tabs button {
+  flex: 1; padding: 9px 4px; border: none; background: none; color: var(--muted);
+  font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  cursor: pointer;
+}
+.tabs button.on { color: var(--accent); }
+.tabs button span { font-size: 19px; line-height: 1.1; }
+h2 { font-size: 21px; font-weight: 800; margin: 18px 0 12px; }
+.card {
+  background: var(--surface); border-radius: var(--radius); padding: 16px;
+  margin-bottom: 14px; box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--input-bg); color: var(--input-ink); font: inherit; font-size: 15px; margin-bottom: 12px;
+  appearance: none; -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 38px;
+}
+textarea { min-height: 76px; resize: vertical; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 18px; border-radius: 13px; border: none; font-weight: 700; font-size: 15px;
+  cursor: pointer; transition: transform .12s, opacity .12s;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; }
+.btn-secondary { background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); }
+.btn-danger { background: rgba(248,113,113,.15); border: 1.5px solid var(--bad); color: var(--bad); }
+.btn:active { transform: scale(.98); }
+.big-timer {
+  font-size: 64px; font-weight: 800; text-align: center; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; margin: 8px 0;
+}
+.stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stamp {
+  padding: 11px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg);
+  color: var(--ink); text-align: left; cursor: pointer; transition: all .15s;
+}
+.stamp.on { background: var(--accent-light); border-color: var(--accent); }
+.stamp b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.stamp small { color: var(--muted); font-size: 12px; }
+.counter {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.counter:last-child { border-bottom: none; }
+.counter .label { flex: 1; font-weight: 500; }
+.counter .value { font-size: 20px; font-weight: 800; min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+.counter button {
+  width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--ink); font-size: 20px; font-weight: 700; cursor: pointer;
+}
+.seats {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0;
+  padding: 10px; background: #0f172a; border-radius: 16px;
+}
+.seat {
+  aspect-ratio: 1; border-radius: 11px; border: 2px solid #475569; background: #334155;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #e2e8f0;
+  cursor: pointer; transition: all .15s;
+}
+.seat.selected { border-color: #2dd4bf; background: #0f766e; color: #ffffff; box-shadow: 0 0 10px rgba(45,212,191,.45); }
+.legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.legend button {
+  padding: 10px 4px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg);
+  color: var(--ink); font-size: 12px; cursor: pointer; font-weight: 600;
+}
+.legend button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.block {
+  background: var(--surface); border-radius: var(--radius); margin-bottom: 10px;
+  border: 1px solid var(--line); overflow: hidden;
+}
+.block-header {
+  width: 100%; padding: 13px 15px; background: var(--accent-light); color: var(--ink); border: none;
+  display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; text-align: left;
+}
+:root[data-theme="light"] .block-header { color: #0f172a; }
+.block-header .letter {
+  width: 32px; height: 32px; background: var(--accent); color: var(--accent-ink);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+}
+.criteria { padding: 14px 16px; border-top: 1px solid var(--line); }
+.opt {
+  display: flex; gap: 10px; padding: 11px; border: 1.5px solid var(--line); border-radius: 12px;
+  margin-bottom: 6px; cursor: pointer; align-items: center;
+}
+.opt.on { border-color: var(--accent); background: var(--accent-light); }
+.opt .num {
+  width: 28px; height: 28px; border-radius: 8px; background: var(--line); color: var(--ink); display: flex;
+  align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+}
+.opt.on .num { background: var(--accent); color: var(--accent-ink); }
+.progress { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; text-transform: uppercase; }
+.pill.good { background: #d1fae5; color: #065f46; }
+.pill.warn { background: #fef3c7; color: #92400e; }
+.pill.bad { background: #fee2e2; color: #991b1b; }
+.toast {
+  position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 12px;
+  font-weight: 700; z-index: 60; max-width: 90%; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 70;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; width: 100%; max-width: 400px; box-shadow: var(--shadow);
+}
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+@media print {
+  header, .tabs, .btn, #toast, .offline-bar, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding-bottom: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="offlineBar" class="offline-bar hidden">Oflayn rejim — ma'lumotlar qurilmada saqlanmoqda</div>
+<header>
+  <h1>Dars Kuzatuvi Pro</h1>
+  <button class="install-chip hidden" id="headerInstallBtn" title="Ilovani o'rnatish">📲 O'rnatish</button>
+  <div class="timer-chip" id="headerTimer">0:00</div>
+  <button class="theme-btn" id="themeBtn" title="Mavzu">🌙</button>
+</header>
+
+<div class="wrap">
+  <main id="main">
+    <h2>Yangi kuzatuv</h2>
+    <div class="card"><p>Yuklanmoqda...</p></div>
+  </main>
+</div>
+
+<nav class="tabs">
+  <button data-tab="start" class="on"><span>📋</span>Boshlash</button>
+  <button data-tab="lesson"><span>⏱</span>Dars</button>
+  <button data-tab="eval"><span>★</span>Baholash<small id="evalCount">0/31</small></button>
+  <button data-tab="result"><span>📊</span>Natija</button>
+  <button data-tab="archive"><span>📁</span>Arxiv</button>
+</nav>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="confirmModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 id="confirmTitle" style="margin-bottom:8px">Tasdiqlash</h3>
+    <p id="confirmMsg" class="muted" style="margin-bottom:16px"></p>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" style="flex:1" id="confirmCancel">Bekor qilish</button>
+      <button class="btn btn-primary" style="flex:1" id="confirmOk">Ha, davom etish</button>
+    </div>
+  </div>
+</div>
+
+<div id="iosGuideModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px">iPhone / iPad ga o'rnatish</h3>
+    <p class="muted" style="margin-bottom:16px;line-height:1.6">
+      1. Safari pastki panelidagi <b>Ulashish (Share)</b> tugmasini bosing.<br>
+      2. Pastga suring va <b>«Ekran «Domoy»ga qo'shish» (Add to Home Screen)</b> bandini tanlang.<br>
+      3. Yuqoridan <b>Qo'shish</b> tugmasini bosing.
+    </p>
+    <button class="btn btn-primary" id="iosGuideClose">Tushunarli</button>
+  </div>
+</div>
+
+<script>
+window.onerror = function(msg, url, line) {
+  var main = document.getElementById("main");
+  if (main) {
+    main.innerHTML = '<div class="card"><h2>Xatolik</h2><p>' + esc(msg || "Noma'lum xato") + '</p><p class="muted">Qator: ' + (line || "?") + '</p><button class="btn btn-primary" onclick="location.reload()">Qayta yuklash</button></div>';
+  }
+  return true;
+};
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function askConfirm(message, onYes) {
+  const modal = document.getElementById("confirmModal");
+  const msgEl = document.getElementById("confirmMsg");
+  const okBtn = document.getElementById("confirmOk");
+  const cancelBtn = document.getElementById("confirmCancel");
+  msgEl.textContent = message;
+  modal.classList.remove("hidden");
+  function cleanup() {
+    modal.classList.add("hidden");
+    okBtn.onclick = null;
+    cancelBtn.onclick = null;
+  }
+  cancelBtn.onclick = cleanup;
+  okBtn.onclick = function() {
+    cleanup();
+    onYes();
+  };
+}
+
+const isNativeApp = Boolean(
+  window.Capacitor &&
+  typeof window.Capacitor.isNativePlatform === "function" &&
+  window.Capacitor.isNativePlatform()
+);
+
+let deferredPrompt = null;
+let isInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || isNativeApp;
+const isIOS = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+
+function syncInstallButtons() {
+  const headerBtn = document.getElementById("headerInstallBtn");
+  const archiveBtn = document.getElementById("installPwaArchiveBtn");
+  const canShow = !isInstalled && (Boolean(deferredPrompt) || isIOS);
+  if (headerBtn) headerBtn.classList.toggle("hidden", !canShow);
+  if (archiveBtn) archiveBtn.classList.toggle("hidden", !canShow);
+}
+
+async function triggerPwaInstall() {
+  if (deferredPrompt) {
+    await deferredPrompt.prompt();
+    const res = await deferredPrompt.userChoice;
+    if (res && res.outcome === "accepted") {
+      isInstalled = true;
+      deferredPrompt = null;
+      toast("Ilova qurilmaga o'rnatildi");
+    }
+    syncInstallButtons();
+    return;
+  }
+  if (isIOS) {
+    document.getElementById("iosGuideModal").classList.remove("hidden");
+  }
+}
+
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  syncInstallButtons();
+});
+
+window.addEventListener("appinstalled", function() {
+  isInstalled = true;
+  deferredPrompt = null;
+  syncInstallButtons();
+});
+
+const headerInstallBtn = document.getElementById("headerInstallBtn");
+if (headerInstallBtn) headerInstallBtn.onclick = triggerPwaInstall;
+const iosGuideClose = document.getElementById("iosGuideClose");
+if (iosGuideClose) iosGuideClose.onclick = function() {
+  document.getElementById("iosGuideModal").classList.add("hidden");
+};
+
+function updateOnlineBar() {
+  const bar = document.getElementById("offlineBar");
+  if (bar) bar.classList.toggle("hidden", navigator.onLine !== false);
+}
+window.addEventListener("online", updateOnlineBar);
+window.addEventListener("offline", updateOnlineBar);
+updateOnlineBar();
+
+const BLOCKS = [
+  {id:"A", name:"Dars qanday boshlandi", weight:10, items:[
+    {id:"A1", title:"Dars qachon boshlandi", opts:["1 daqiqa ichida","1-3 daqiqa","3-5 daqiqa","5+ daqiqa"], q:"Qo'ng'iroqdan keyin necha daqiqada tushuntirish boshlandi?"},
+    {id:"A2", title:"Sinf va materiallar tayyormi", opts:["Oldindan tayyor","1 daqiqa","1-3 daqiqa","3+ yoki yo'q"], q:"Doska, materiallar, texnika tayyormi?"},
+    {id:"A3", title:"Dars rejasi bormi", opts:["To'liq reja","Reja bor","Qisqa/eskirgan","Reja yo'q"], q:"Yozma dars rejasi bormi va mosmi?"}
+  ]},
+  {id:"B", name:"Dars maqsadi va tartibi", weight:10, items:[
+    {id:"B1", title:"Dars maqsadi", opts:["Aniq + qaytildi","Aytildi","Faqat mavzu","Aytilmadi"], q:"Maqsad aniq aytildimi?"},
+    {id:"B2", title:"Ketma-ketlik", opts:["3+ qism","Ketma-ket","Ortiqcha","Tartib yo'q"], q:"Dars qismlari ketma-ket o'tdimi?"},
+    {id:"B3", title:"Vaqt yetdimi", opts:["3 daq.gacha","4-5 daq.","6-10 daq.","10+ yoki tugamadi"], q:"Rejadagi ish vaqtida bajarildimi?"}
+  ]},
+  {id:"V", name:"O'rgatish va ish", weight:20, items:[
+    {id:"V1", title:"Tushuntirish", opts:["2+ misol, tekshirildi","1 misol","Qisman tushunmadi","Ko'pchilik tushunmadi"], q:"Tushuntirish aniqmi?"},
+    {id:"V2", title:"Bolalar ishi", opts:["50%+","33-49%","20-32%","20% dan kam"], q:"Bolalar o'zlari qancha ishladi?"},
+    {id:"V3", title:"Qatnashish", opts:["75%+","50-74%","25-49%","25% dan kam"], q:"Necha bola faol qatnashdi?"},
+    {id:"V4", title:"Topshiriqlar", opts:["3 daraja","2 daraja","Bir xil + yordam","Bir xil"], q:"Turli darajadagi topshiriqlar bormi?"},
+    {id:"V5", title:"Savollar", opts:["50%+ ochiq, 3s+","25-49% ochiq","Kam ochiq","Faqat yopiq"], q:"Ochiq savollar va pauza bormi?"}
+  ]},
+  {id:"G", name:"Til va nutq", weight:15, items:[
+    {id:"G1", title:"Ravshanlik", opts:["Jonli, ko'rgazma","Tushunarli","Tez/past","Tushunarsiz"], q:"Nutq ravshan va jonlimi?"},
+    {id:"G2", title:"Madaniyat", opts:["To'g'ri, savodli","1-2 xato","Tez-tez xato","Ko'p xato"], q:"Nutq to'g'ri va madaniyatlimi?"},
+    {id:"G3", title:"Tushunish", opts:["90%+","75-89%","50-74%","50% dan kam"], q:"1 daqiqada necha bola ishga kirishdi?"},
+    {id:"G4", title:"Yordam", opts:["Har safar","So'raganda","Ba'zan","Sezmadi"], q:"Tushunmagan bolaga yordam berildimi?"},
+    {id:"G5", title:"Xatolar", opts:["Xotirjam tuzatdi","Tuzatdi","Qo'pol","Masxara/jazo"], q:"Til xatolariga munosabat qanday?"}
+  ]},
+  {id:"D", name:"Tartib", weight:20, items:[
+    {id:"D1", title:"Qoidalar", opts:["90%+ amal","70-89%","50-69%","Yo'q / kam"], q:"Sinf qoidalari bormi va amal qilinadimi?"},
+    {id:"D2", title:"Birinchi munosabat", opts:["10s ichida","30s ichida","Kech","Yo'q"], q:"Birinchi qoidabuzarlikka qancha tez javob berildi?"},
+    {id:"D3", title:"Adolat", opts:["Bir xil","1 farq","2-3 farq","Doim har xil"], q:"Hammaga bir xil munosabat bormi?"},
+    {id:"D4", title:"Ovoz", opts:["Xotirjam","1 marta","2-3 marta","Doim baqirdi"], q:"O'qituvchi ovozini ko'tardimi?"},
+    {id:"D5", title:"Telefon", opts:["Yo'q","1-2, to'xtatdi","3-4","5+ / sezmadi"], q:"Telefon va boshqa ishlar bo'ldimi?"}
+  ]},
+  {id:"E", name:"Muhit", weight:10, items:[
+    {id:"E1", title:"Hurmat", opts:["Hurmatli","1 marta","2-3 marta","Doim qo'pol"], q:"O'zaro hurmat bormi?"},
+    {id:"E2", title:"Xato qilish", opts:["Qo'llab-quvvatlash","1 marta kulish","Kulgi bo'ldi","Qo'rqishadi"], q:"Xato qilishdan qo'rqmaydimi?"},
+    {id:"E3", title:"Tenglik", opts:["Teng","Kichik farq","Sezilarli","Doim teng emas"], q:"Hammaga teng e'tibor bormi?"}
+  ]},
+  {id:"J", name:"Baholash", weight:10, items:[
+    {id:"J1", title:"Mezonlar", opts:["Oldindan + tushunadi","Aytildi","Qisman","Aytilmadi"], q:"Baholash mezonlari aniqmi?"},
+    {id:"J2", title:"Izoh", opts:["Aniq, 3+ bola","Aniq, 1-2","Umumiy so'z","Yo'q"], q:"Aniq izoh berildimi?"},
+    {id:"J3", title:"Tekshirish", opts:["3+ marta","2 marta","1 marta","Yo'q"], q:"Tushunish tekshirildimi?"}
+  ]},
+  {id:"Z", name:"Yakun", weight:5, items:[
+    {id:"Z1", title:"Xulosa", opts:["Bolalar bilan","O'qituvchi aytdi","Rasmiy","Yo'q"], q:"Xulosa chiqarildimi?"},
+    {id:"Z2", title:"Uy vazifasi", opts:["Yozildi + tushuntirildi","Tushuntildi","Shoshildi","Yo'q"], q:"Uy vazifasi aniq berildimi?"},
+    {id:"Z3", title:"Yopish", opts:["O'qituvchi, tartibli","O'qituvchi, shovqin","Qo'ng'iroq, tartib","Tartibsiz"], q:"Dars tartibli yopildimi?"}
+  ]}
+];
+
+const TOTAL_CRITERIA = BLOCKS.reduce((acc, b) => acc + b.items.length, 0);
+
+function defaultState() {
+  return {
+    meta: {
+      teacher: "", subject: "", klass: "", topic: "",
+      total: 24, present: 20, date: new Date().toISOString().slice(0, 10),
+      school: "", observer: "", num: "1", type: "rejali",
+      form7: "ha", lang: "o'zbek", lessonType: "yangi mavzu"
+    },
+    lesson: {
+      start: null,
+      stamps: {},
+      counters: { openQ: 0, closedQ: 0, disc: 0, voice: 0, phone: 0, rude: 0, check: 0, indiv: 0, notStart: 0 },
+      seats: Array(24).fill(null),
+      marker: "×"
+    },
+    scores: {},
+    notes: {},
+    conclusion: { str: "", areas: "" },
+    archive: []
+  };
+}
+
+let state = defaultState();
+let openBlocks = {};
+let activeTab = "start";
+
+try {
+  const s = localStorage.getItem("darsState");
+  if (s) {
+    const parsed = JSON.parse(s);
+    if (parsed.meta) Object.assign(state.meta, parsed.meta);
+    if (parsed.lesson) {
+      state.lesson.start = parsed.lesson.start || null;
+      state.lesson.stamps = parsed.lesson.stamps || {};
+      if (parsed.lesson.counters) Object.assign(state.lesson.counters, parsed.lesson.counters);
+      if (Array.isArray(parsed.lesson.seats) && parsed.lesson.seats.length === 24) state.lesson.seats = parsed.lesson.seats;
+      if (parsed.lesson.marker) state.lesson.marker = parsed.lesson.marker;
+    }
+    if (parsed.scores) state.scores = parsed.scores;
+    if (parsed.notes) state.notes = parsed.notes;
+    if (parsed.conclusion) Object.assign(state.conclusion, parsed.conclusion);
+  }
+  const arch = localStorage.getItem("darsArchive");
+  if (arch) state.archive = JSON.parse(arch) || [];
+} catch (e) {}
+
+function save() {
+  try {
+    localStorage.setItem("darsState", JSON.stringify(state));
+    localStorage.setItem("darsArchive", JSON.stringify(state.archive));
+  } catch (e) {}
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add("hidden"), 2400);
+}
+
+let timerInterval = null;
+function formatElapsed(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function updateTimer() {
+  const str = state.lesson.start ? formatElapsed(Date.now() - state.lesson.start) : "0:00";
+  document.getElementById("headerTimer").textContent = str;
+  const big = document.getElementById("bigTimer");
+  if (big) big.textContent = str;
+}
+
+function updateEvalBadge() {
+  document.getElementById("evalCount").textContent = Object.keys(state.scores).length + "/" + TOTAL_CRITERIA;
+}
+
+function render(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const main = document.getElementById("main");
+  if (tab === "start") renderStart(main);
+  else if (tab === "lesson") renderLesson(main);
+  else if (tab === "eval") renderEval(main);
+  else if (tab === "result") renderResult(main);
+  else if (tab === "archive") renderArchive(main);
+  updateEvalBadge();
+  syncInstallButtons();
+  if (timerInterval) clearInterval(timerInterval);
+  if (state.lesson.start) timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+}
+
+function renderStart(main) {
+  const m = state.meta;
+  const opt = (val, cur) => `<option value="${esc(val)}" ${cur === val ? "selected" : ""}>${esc(val)}</option>`;
+  main.innerHTML = `
+    <h2>Yangi kuzatuv</h2>
+    <div class="card">
+      <div class="grid">
+        <div><label>O'qituvchi F.I.Sh.</label><input value="${esc(m.teacher)}" data-k="teacher" placeholder="Masalan: Karimova D.A."></div>
+        <div><label>Fan</label><input value="${esc(m.subject)}" data-k="subject" placeholder="Masalan: Matematika"></div>
+        <div><label>Sinf</label><input value="${esc(m.klass)}" data-k="klass" placeholder="Masalan: 7-A"></div>
+        <div><label>Mavzu</label><input value="${esc(m.topic)}" data-k="topic" placeholder="Dars mavzusi"></div>
+        <div><label>Ro'yxat bo'yicha</label><input type="number" min="1" max="60" value="${esc(m.total)}" data-k="total"></div>
+        <div><label>Qatnashganlar</label><input type="number" min="0" max="60" value="${esc(m.present)}" data-k="present"></div>
+        <div><label>Sana</label><input type="date" value="${esc(m.date)}" data-k="date"></div>
+        <div><label>Maktab</label><input value="${esc(m.school)}" data-k="school" placeholder="Maktab raqami/nomi"></div>
+        <div><label>Kuzatuvchi</label><input value="${esc(m.observer)}" data-k="observer" placeholder="F.I.Sh."></div>
+        <div><label>Kuzatuv raqami</label><select data-k="num">${["1","2","3"].map(n => opt(n, String(m.num))).join("")}</select></div>
+      </div>
+      <label>Kuzatuv turi</label>
+      <select data-k="type">
+        ${opt("rejali", m.type)}
+        ${opt("rejadan tashqari", m.type)}
+        ${opt("takroriy", m.type)}
+      </select>
+      <label>Blank 7 kun oldin berildimi?</label>
+      <select data-k="form7">
+        ${opt("ha", m.form7)}
+        ${opt("yo'q", m.form7)}
+      </select>
+      <label>O'qitish tili</label>
+      <select data-k="lang">
+        ${opt("o'zbek", m.lang)}
+        ${opt("rus", m.lang)}
+        ${opt("boshqa", m.lang)}
+      </select>
+      <label>Dars turi</label>
+      <select data-k="lessonType">
+        ${opt("yangi mavzu", m.lessonType)}
+        ${opt("mustahkamlash", m.lessonType)}
+        ${opt("takrorlash", m.lessonType)}
+        ${opt("nazorat", m.lessonType)}
+        ${opt("aralash", m.lessonType)}
+      </select>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">Yo'riqnoma</h3>
+      <p class="muted">1. Umumiy ma'lumotlarni to'ldiring.<br>2. «Dars» bo'limida qo'ng'iroq tugmasini bosing.<br>3. Vaqt belgilari, hisoblagichlar va sinf sxemasidan foydalaning.<br>4. «Baholash» bo'limida ${TOTAL_CRITERIA} ta mezon bo'yicha ball qo'ying.<br>5. «Natija» bo'limida xulosa yozib, arxivga saqlang.</p>
+    </div>
+    <button class="btn btn-primary" id="goLesson">Darsga o'tish →</button>
+    <button class="btn btn-secondary" style="width:100%;margin-top:8px" id="reset">Toza varaq (yangi kuzatuv)</button>
+  `;
+  main.querySelectorAll("input,select").forEach(el => {
+    el.onchange = e => {
+      const k = e.target.dataset.k;
+      state.meta[k] = e.target.type === "number" ? Number(e.target.value) : e.target.value;
+      save();
+    };
+  });
+  document.getElementById("goLesson").onclick = () => render("lesson");
+  document.getElementById("reset").onclick = () => {
+    askConfirm("Joriy kuzatuv ma'lumotlari tozalansinmi? (Arxiv saqlanib qoladi)", () => {
+      const preservedArchive = state.archive;
+      state = defaultState();
+      state.archive = preservedArchive;
+      openBlocks = {};
+      save();
+      toast("Yangi toza varaq ochildi");
+      render("start");
+    });
+  };
+}
+
+function fmtClock(ts) {
+  const d = new Date(ts);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return hh + ":" + mm;
+}
+
+function renderLesson(main) {
+  main.innerHTML = `
+    <h2>Dars jarayoni</h2>
+    <div class="card" style="text-align:center">
+      <div class="big-timer" id="bigTimer">0:00</div>
+      <button class="btn btn-primary" id="bell">${state.lesson.start ? "⏱ Dars davom etmoqda" : "🔔 Qo'ng'iroq — boshlash"}</button>
+      <button class="btn btn-secondary" id="stopBtn" style="width:100%;margin-top:8px;${state.lesson.start ? "" : "display:none"}">⏹ Taymerni to'xtatish</button>
+      <p class="muted" style="margin-top:8px">Qo'ng'iroq jiringlaganda bosing</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Vaqt belgilari</h3>
+      <div class="stamps" id="stamps"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Hisoblagichlar</h3>
+      <div id="counters"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Sinf sxemasi (24 o'rin)</h3>
+      <div style="text-align:center;background:linear-gradient(90deg,#0f766e,#14b8a6);color:white;padding:10px;border-radius:12px;font-size:13px;font-weight:700;margin-bottom:10px;letter-spacing:1px">📋 DOSKA · O'QITUVCHI STOLI</div>
+      <div class="seats" id="seats"></div>
+      <div class="legend" id="legend">
+        <button data-m="×">×<br>javob</button>
+        <button data-m="○">○<br>chetda</button>
+        <button data-m="△">△<br>tushunmadi</button>
+        <button data-m="!">!<br>qoidabuzar</button>
+      </div>
+      <p class="muted" id="seatInfo" style="margin-top:10px"></p>
+      <button class="btn btn-secondary" style="width:100%;margin-top:8px" id="clearSeats">Belgilarni tozalash</button>
+    </div>
+  `;
+
+  const stampsList = [
+    ["teacher", "O'qituvchi kirdi"],
+    ["explain", "Tushuntirish boshlandi"],
+    ["ready", "Materiallar tayyor"],
+    ["goal", "Maqsad e'lon"],
+    ["firstV", "Birinchi qoidabuzarlik"],
+    ["react", "Munosabat bildirdi"],
+    ["end", "Dars yakunlandi"],
+    ["hw", "Uy vazifasi"],
+    ["close", "Dars yopildi"]
+  ];
+  const stampsEl = document.getElementById("stamps");
+  stampsList.forEach(([k, label]) => {
+    const btn = document.createElement("button");
+    btn.className = "stamp" + (state.lesson.stamps[k] ? " on" : "");
+    const time = state.lesson.stamps[k] ? fmtClock(state.lesson.stamps[k]) : "—";
+    btn.innerHTML = `<b>${time}</b><small>${label}</small>`;
+    btn.onclick = () => {
+      if (state.lesson.stamps[k]) {
+        delete state.lesson.stamps[k];
+        btn.classList.remove("on");
+        btn.querySelector("b").textContent = "—";
+      } else {
+        state.lesson.stamps[k] = Date.now();
+        btn.classList.add("on");
+        btn.querySelector("b").textContent = fmtClock(state.lesson.stamps[k]);
+      }
+      save();
+    };
+    stampsEl.appendChild(btn);
+  });
+
+  const cnts = [
+    ["openQ", "Ochiq savollar"],
+    ["closedQ", "Yopiq savollar"],
+    ["disc", "Intizom buzilishi"],
+    ["voice", "Ovoz ko'tardi"],
+    ["phone", "Telefon / boshqa"],
+    ["rude", "Qo'pollik"],
+    ["check", "Tushunish tekshiruvi"],
+    ["indiv", "Yakka izoh"],
+    ["notStart", "1 daq. ishga kirmagan"]
+  ];
+  const cntEl = document.getElementById("counters");
+  cnts.forEach(([k, label]) => {
+    const div = document.createElement("div");
+    div.className = "counter";
+    div.innerHTML = `<div class="label">${label}</div><button class="m">−</button><div class="value">${state.lesson.counters[k] || 0}</div><button class="p">+</button>`;
+    const valEl = div.querySelector(".value");
+    div.querySelector(".m").onclick = () => {
+      state.lesson.counters[k] = Math.max(0, (state.lesson.counters[k] || 0) - 1);
+      valEl.textContent = state.lesson.counters[k];
+      save();
+    };
+    div.querySelector(".p").onclick = () => {
+      state.lesson.counters[k] = (state.lesson.counters[k] || 0) + 1;
+      valEl.textContent = state.lesson.counters[k];
+      save();
+    };
+    cntEl.appendChild(div);
+  });
+
+  const seatsEl = document.getElementById("seats");
+  function updateSeatStats() {
+    const answered = state.lesson.seats.filter(x => x === "×").length;
+    const distracted = state.lesson.seats.filter(x => x === "○").length;
+    const confused = state.lesson.seats.filter(x => x === "△").length;
+    const violators = state.lesson.seats.filter(x => x === "!").length;
+    document.getElementById("seatInfo").textContent =
+      `Javob (×): ${answered}/${state.meta.present || 24} · Chetda (○): ${distracted} · Tushunmadi (△): ${confused} · Qoidabuzar (!): ${violators}`;
+  }
+
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement("div");
+    s.className = "seat" + (state.lesson.seats[i] ? " selected" : "");
+    s.textContent = state.lesson.seats[i] || (i + 1);
+    s.onclick = () => {
+      state.lesson.seats[i] = state.lesson.seats[i] === state.lesson.marker ? null : state.lesson.marker;
+      s.classList.toggle("selected", Boolean(state.lesson.seats[i]));
+      s.textContent = state.lesson.seats[i] || (i + 1);
+      updateSeatStats();
+      save();
+    };
+    seatsEl.appendChild(s);
+  }
+  updateSeatStats();
+
+  document.querySelectorAll(".legend button").forEach(b => {
+    b.classList.toggle("on", b.dataset.m === state.lesson.marker);
+    b.onclick = () => {
+      state.lesson.marker = b.dataset.m;
+      document.querySelectorAll(".legend button").forEach(x => x.classList.toggle("on", x.dataset.m === state.lesson.marker));
+      save();
+    };
+  });
+
+  document.getElementById("clearSeats").onclick = () => {
+    state.lesson.seats = Array(24).fill(null);
+    save();
+    render("lesson");
+  };
+
+  document.getElementById("bell").onclick = () => {
+    if (!state.lesson.start) {
+      state.lesson.start = Date.now();
+      save();
+      toast("Dars boshlandi");
+      render("lesson");
+    }
+  };
+
+  const stopBtn = document.getElementById("stopBtn");
+  if (stopBtn) {
+    stopBtn.onclick = () => {
+      state.lesson.start = null;
+      save();
+      toast("Taymer to'xtatildi");
+      render("lesson");
+    };
+  }
+}
+
+function renderEval(main) {
+  const totalMarked = Object.keys(state.scores).length;
+  const activeScored = Object.values(state.scores).filter(v => v > 0).length;
+  main.innerHTML = `
+    <h2>Baholash</h2>
+    <div class="card">
+      <b>Belgilangan: ${totalMarked} / ${TOTAL_CRITERIA}</b> <span class="muted">(ball: ${activeScored}, kuzatilmadi: ${totalMarked - activeScored})</span>
+      <div class="progress"><i style="width:${(totalMarked / TOTAL_CRITERIA) * 100}%"></i></div>
+      <p class="muted">4 — a'lo · 3 — yaxshi · 2 — qoniqarli · 1 — qoniqarsiz · 0 — kuzatilmadi (hisobga kirmaydi)</p>
+    </div>
+    <div id="blocks"></div>
+  `;
+  const container = document.getElementById("blocks");
+  BLOCKS.forEach(block => {
+    const div = document.createElement("div");
+    div.className = "block";
+    const scored = block.items.filter(it => state.scores[it.id] !== undefined).length;
+    const isOpen = Boolean(openBlocks[block.id]);
+    div.innerHTML = `
+      <button class="block-header">
+        <span class="letter">${block.id}</span>
+        <div style="flex:1">${block.name}<div class="muted">Vazni: ${block.weight}%</div></div>
+        <span class="blk-cnt">${scored}/${block.items.length}</span>
+      </button>
+      <div class="criteria" style="display:${isOpen ? "block" : "none"}"></div>
+    `;
+    const crit = div.querySelector(".criteria");
+    block.items.forEach(item => {
+      const c = document.createElement("div");
+      c.innerHTML = `<h4 style="margin:12px 0 4px">${item.id}. ${item.title}</h4><p class="muted" style="margin-bottom:8px">${item.q}</p>`;
+      [4, 3, 2, 1, 0].forEach(sc => {
+        const opt = document.createElement("div");
+        opt.className = "opt" + (state.scores[item.id] === sc ? " on" : "");
+        opt.innerHTML = `<div class="num">${sc}</div><div>${item.opts[4 - sc] || "Kuzatilmadi"}</div>`;
+        opt.onclick = () => {
+          if (state.scores[item.id] === sc) delete state.scores[item.id];
+          else state.scores[item.id] = sc;
+          save();
+          render("eval");
+        };
+        c.appendChild(opt);
+      });
+      const ta = document.createElement("textarea");
+      ta.placeholder = "Fakt (nima ko'rdingiz)";
+      ta.value = state.notes[item.id] || "";
+      ta.onchange = () => { state.notes[item.id] = ta.value; save(); };
+      c.appendChild(ta);
+      crit.appendChild(c);
+    });
+    div.querySelector(".block-header").onclick = () => {
+      openBlocks[block.id] = !openBlocks[block.id];
+      crit.style.display = openBlocks[block.id] ? "block" : "none";
+    };
+    container.appendChild(div);
+  });
+}
+
+function calc() {
+  let total = 0, max = 0, activeCount = 0;
+  BLOCKS.forEach(block => {
+    let sum = 0, cnt = 0;
+    block.items.forEach(it => {
+      if (state.scores[it.id] > 0) {
+        sum += state.scores[it.id];
+        cnt++;
+        activeCount++;
+      }
+    });
+    if (cnt) {
+      const pct = (sum / (cnt * 4)) * 100;
+      total += (pct * block.weight) / 100;
+      max += block.weight;
+    }
+  });
+  const final = max ? Math.round((total / max) * 100) : 0;
+  const grade = final >= 85 ? "a'lo" : final >= 70 ? "yaxshi" : final >= 50 ? "qoniqarli" : "qoniqarsiz";
+  const pillClass = final >= 70 ? "good" : final >= 50 ? "warn" : "bad";
+  return { final, grade, pillClass, activeCount };
+}
+
+function renderResult(main) {
+  const { final, grade, pillClass, activeCount } = calc();
+  const totalMarked = Object.keys(state.scores).length;
+  let blocksHtml = "";
+  BLOCKS.forEach(block => {
+    let sum = 0, cnt = 0;
+    let itemsHtml = "";
+    block.items.forEach(it => {
+      const sc = state.scores[it.id];
+      if (sc > 0) { sum += sc; cnt++; }
+      const note = state.notes[it.id] || "";
+      const scText = sc === undefined ? "—" : (sc === 0 ? "0 (kuzatilmadi)" : sc);
+      itemsHtml += `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${it.id}</b> ${esc(it.title)} — <b>${scText}</b>${note ? "<br><small class='muted'>" + esc(note) + "</small>" : ""}</div>`;
+    });
+    const pct = cnt ? Math.round((sum / (cnt * 4)) * 100) : 0;
+    blocksHtml += `<div class="card"><b>${block.id}. ${esc(block.name)}</b> <span class="muted">(${block.weight}%)</span><div class="progress"><i style="width:${pct}%"></i></div><div><b>${pct}%</b></div>${itemsHtml}</div>`;
+  });
+
+  main.innerHTML = `
+    <h2>Natija</h2>
+    <div class="card" style="text-align:center">
+      <div class="big-timer">${final}%</div>
+      <div class="pill ${pillClass}">${grade}</div>
+      <p class="muted" style="margin-top:8px">${totalMarked} / ${TOTAL_CRITERIA} mezon belgilangan (ball qo'yilgani: ${activeCount})</p>
+      ${totalMarked < TOTAL_CRITERIA ? `<p style="color:var(--warn);font-size:13px;margin-top:6px">⚠ Barcha mezonlar hali to'liq baholanmagan</p>` : ""}
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">Umumiy ma'lumot</h3>
+      <p><b>O'qituvchi:</b> ${esc(state.meta.teacher || "—")}</p>
+      <p><b>Fan:</b> ${esc(state.meta.subject || "—")} · <b>Sinf:</b> ${esc(state.meta.klass || "—")}</p>
+      <p><b>Mavzu:</b> ${esc(state.meta.topic || "—")}</p>
+      <p><b>O'quvchilar:</b> ${esc(state.meta.present)} / ${esc(state.meta.total)} · <b>Til:</b> ${esc(state.meta.lang)}</p>
+      <p><b>Sana:</b> ${esc(state.meta.date || "—")} · <b>Maktab:</b> ${esc(state.meta.school || "—")}</p>
+      <p><b>Kuzatuvchi:</b> ${esc(state.meta.observer || "—")} (${esc(state.meta.type)}, №${esc(state.meta.num)})</p>
+    </div>
+    <h3 style="margin:16px 0 8px">Bloklar bo'yicha</h3>
+    ${blocksHtml}
+    <div class="card">
+      <label>Kuchli tomonlari</label>
+      <textarea id="str" placeholder="O'qituvchi yutuqlari...">${esc(state.conclusion.str || "")}</textarea>
+      <label>Rivojlantirish zonalari</label>
+      <textarea id="areas" placeholder="Tavsiyalar...">${esc(state.conclusion.areas || "")}</textarea>
+      <button class="btn btn-primary" id="saveArch">💾 Arxivga saqlash</button>
+      <button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="window.print()">🖨 Chop etish / PDF</button>
+    </div>
+  `;
+  document.getElementById("str").onchange = e => { state.conclusion.str = e.target.value; save(); };
+  document.getElementById("areas").onchange = e => { state.conclusion.areas = e.target.value; save(); };
+  document.getElementById("saveArch").onclick = () => {
+    state.archive.unshift({
+      id: Date.now(),
+      meta: JSON.parse(JSON.stringify(state.meta)),
+      lesson: JSON.parse(JSON.stringify(state.lesson)),
+      scores: JSON.parse(JSON.stringify(state.scores)),
+      notes: JSON.parse(JSON.stringify(state.notes)),
+      conclusion: JSON.parse(JSON.stringify(state.conclusion)),
+      percent: final,
+      grade,
+      savedAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+    });
+    save();
+    toast("To'liq hisobot arxivga saqlandi");
+    render("archive");
+  };
+}
+
+function renderArchive(main) {
+  const showApkPackager = false;
+  main.innerHTML = `
+    <h2>Arxiv</h2>
+    <div class="card">
+      <p class="muted">Ma'lumotlar qurilma xotirasida saqlanadi. Zaxira nusxa olishingiz yoki eski hisobotni qayta ochishingiz mumkin.</p>
+      <button class="btn btn-secondary" style="width:100%;margin-top:10px" id="export">⬇ JSON zaxira yuklab olish</button>
+    </div>
+    <div id="list"></div>
+    ${showApkPackager ? `
+    <div class="card no-print">
+      <h3 style="margin-bottom:6px">Android ilova (PWA va APK)</h3>
+      <p class="muted" style="margin-bottom:10px">Ilovani telefonga bevosita PWA sifatida o'rnatishingiz yoki tayyor Capacitor / GitHub Actions loyihasini yuklab olib <b>Sifatli Dars (.apk)</b> faylini yig'ishingiz mumkin.</p>
+      <button class="btn btn-primary hidden" id="installPwaArchiveBtn" style="margin-bottom:8px">📲 Telefonga ilova sifatida o'rnatish</button>
+      <button class="btn btn-secondary" style="width:100%" id="downloadApkProjectBtn">📦 Android APK loyihasini yuklab olish (.zip)</button>
+      <p class="muted" style="margin-top:10px;font-size:12px"><b>APK olish (2 daqiqa):</b> Arxivni GitHub repozitoriyga yuklang → <b>Actions</b> bo'limida <i>Build Android APK</i> ishga tushadi va tayyor <code>Sifatli-Dars-debug.apk</code> faylini yuklab olasiz (yoki Android Studio orqali <code>npx cap open android</code>).</p>
+    </div>` : ""}
+  `;
+  const list = document.getElementById("list");
+  if (!state.archive.length) {
+    list.innerHTML = `<div class="card"><p class="muted">Hozircha arxiv bo'sh</p></div>`;
+  } else {
+    state.archive.forEach(item => {
+      const d = document.createElement("div");
+      d.className = "card";
+      d.innerHTML = `
+        <b>${esc(item.meta.teacher || "Nomsiz o'qituvchi")}</b> — ${esc(item.meta.subject || "Fan ko'rsatilmagan")} (${esc(item.meta.klass || "")})<br>
+        <small class="muted">${esc(item.savedAt || item.date || "")} · <b>${item.percent}%</b> (${esc(item.grade)})</small>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-secondary" style="flex:1;padding:10px" data-open="${item.id}">📂 Ochish</button>
+          <button class="btn btn-danger" style="padding:10px 14px" data-del="${item.id}">O'chirish</button>
+        </div>
+      `;
+      list.appendChild(d);
+    });
+    list.querySelectorAll("[data-open]").forEach(b => {
+      b.onclick = () => {
+        const found = state.archive.find(x => String(x.id) === b.dataset.open);
+        if (found && found.scores) {
+          askConfirm("Ushbu arxiv yozuvini joriy oynada ochishni xohlaysizmi?", () => {
+            state.meta = JSON.parse(JSON.stringify(found.meta));
+            if (found.lesson) state.lesson = JSON.parse(JSON.stringify(found.lesson));
+            state.scores = JSON.parse(JSON.stringify(found.scores || {}));
+            state.notes = JSON.parse(JSON.stringify(found.notes || {}));
+            state.conclusion = JSON.parse(JSON.stringify(found.conclusion || { str: "", areas: "" }));
+            save();
+            toast("Arxivdan yuklandi");
+            render("result");
+          });
+        } else {
+          toast("Bu eski yozuvda batafsil ma'lumot yo'q");
+        }
+      };
+    });
+    list.querySelectorAll("[data-del]").forEach(b => {
+      b.onclick = () => {
+        askConfirm("Ushbu yozuv o'chirilsinmi?", () => {
+          state.archive = state.archive.filter(x => String(x.id) !== b.dataset.del);
+          save();
+          render("archive");
+        });
+      };
+    });
+  }
+  document.getElementById("export").onclick = () => {
+    const blob = new Blob([JSON.stringify(state.archive, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "dars-kuzatuvi-arxiv-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+  };
+
+  const installBtn = document.getElementById("installPwaArchiveBtn");
+  if (installBtn) installBtn.onclick = triggerPwaInstall;
+
+  const dlApkBtn = document.getElementById("downloadApkProjectBtn");
+  if (dlApkBtn) {
+    dlApkBtn.onclick = async () => {
+      dlApkBtn.disabled = true;
+      const orig = dlApkBtn.textContent;
+      dlApkBtn.textContent = "⏳ Loyiha tayyorlanmoqda...";
+      try {
+        const res = await fetch("/api/download-apk-project");
+        if (!res.ok) throw new Error("Server xatosi");
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "sifatli-dars-android-apk.zip";
+        a.click();
+        toast("Android APK loyihasi yuklab olindi");
+      } catch (err) {
+        toast("Yuklab olishda xatolik yuz berdi");
+      } finally {
+        dlApkBtn.disabled = false;
+        dlApkBtn.textContent = orig;
+      }
+    };
+  }
+}
+
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  if (themeBtn) themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+}
+try {
+  const savedTheme = localStorage.getItem("theme");
+  applyTheme(savedTheme || "dark");
+} catch (e) {
+  applyTheme("dark");
+}
+if (themeBtn) {
+  themeBtn.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  };
+}
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.onclick = function() { render(this.dataset.tab); };
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => render("start"));
+} else {
+  render("start");
+}
+
+if ("serviceWorker" in navigator && !isNativeApp) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
