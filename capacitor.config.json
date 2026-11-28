@@ -1,0 +1,12 @@
+{
+  "appId": "uz.sifatlidars.app",
+  "appName": "Sifatli Dars",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#1a2332"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
