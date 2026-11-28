@@ -1,0 +1,77 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web bundle (if build script exists)
+        run: npm run build --if-present
+
+      - name: Generate high-res Android icon & splash assets
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image
+
+          os.makedirs("assets", exist_ok=True)
+          src = "public/icon-512.png" if os.path.exists("public/icon-512.png") else "www/icon-512.png"
+          img = Image.open(src).convert("RGBA")
+
+          icon_1024 = img.resize((1024, 1024), Image.Resampling.LANCZOS)
+          icon_1024.save("assets/icon-only.png")
+          icon_1024.save("assets/icon-foreground.png")
+
+          bg = Image.new("RGBA", (1024, 1024), (13, 122, 115, 255))
+          bg.save("assets/icon-background.png")
+
+          splash = Image.new("RGBA", (2732, 2732), (26, 35, 50, 255))
+          logo = img.resize((640, 640), Image.Resampling.LANCZOS)
+          splash.paste(logo, ((2732 - 640) // 2, (2732 - 640) // 2), logo)
+          splash.save("assets/splash.png")
+          splash.save("assets/splash-dark.png")
+          EOF
+
+      - name: Add Capacitor Android platform
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0d7a73' --splashBackgroundColor '#1a2332'
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sifatli-Dars-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
